@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My To-Do List</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e098bfff 0%, #e7e4e9ff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .todo-container {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #c13b8dff, #b68cbaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .stats-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: linear-gradient(135deg, #a1a9ccff, #d891d9ff);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-card h3 {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .stat-card p {
+            margin: 8px 0 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .task-section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            margin: 20px 0 15px;
+            letter-spacing: 1px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            background: linear-gradient(135deg, #f5f7fa 0%, #f9fafb 100%);
+            margin-bottom: 12px;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.3s ease-out;
+            border-left: 4px solid #667eea;
+            transition: 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        li:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        li.completed {
+            text-decoration: line-through;
+            color: #999;
+            background: #f0f0f0;
+            border-left-color: #999;
+            opacity: 0.7;
+        }
+
+        li span:first-child {
+            cursor: pointer;
+            flex: 1;
+            transition: 0.3s;
+        }
+
+        li span:first-child:hover {
+            color: #667eea;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .actions span {
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.2s;
+            padding: 5px 8px;
+            border-radius: 6px;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .actions span:hover {
+            transform: scale(1.15);
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 40px 20px;
+            font-size: 14px;
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateX(-20px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="todo-container">
+    <h1>✅ My Task Manager</h1>
+
+    <div class="stats-box">
+        <div class="stat-card">
+            <h3>Total</h3>
+            <p id="totalTasks">0</p>
+        </div>
+        <div class="stat-card">
+            <h3>Completed</h3>
+            <p id="completedTasks">0</p>
+        </div>
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <p id="pendingTasks">0</p>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Add a new task..." onkeypress="if(event.key==='Enter') addTask()">
+        <button onclick="addTask()">Add Task</button>
+    </div>
+
+    <div id="taskContainer"></div>
+</div>
+
+<script>
+    function updateStats() {
+        const tasks = document.querySelectorAll("#taskContainer li");
+        const completed = document.querySelectorAll("#taskContainer li.completed");
+        document.getElementById("totalTasks").textContent = tasks.length;
+        document.getElementById("completedTasks").textContent = completed.length;
+        document.getElementById("pendingTasks").textContent = tasks.length - completed.length;
+    }
+
+    function addTask() {
+        const input = document.getElementById("taskInput");
+        const taskText = input.value.trim();
+
+        if (taskText === "") return;
+
+        const container = document.getElementById("taskContainer");
+        const ul = container.querySelector("ul") || createTaskList();
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <span onclick="toggleTask(this)">${taskText}</span>
+            <div class="actions">
+                <span onclick="deleteTask(this)" title="Delete">🗑️</span>
+            </div>
+        `;
+
+        ul.appendChild(li);
+        input.value = "";
+        input.focus();
+        updateStats();
+    }
+
+    function createTaskList() {
+        const container = document.getElementById("taskContainer");
+        container.innerHTML = '<ul id="taskList"></ul>';
+        return document.getElementById("taskList");
+    }
+
+    function toggleTask(element) {
+        element.parentElement.classList.toggle("completed");
+        updateStats();
+    }
+
+    function deleteTask(element) {
+        element.parentElement.parentElement.remove();
+        updateStats();
+    }
+
+    updateStats();
+</script>
